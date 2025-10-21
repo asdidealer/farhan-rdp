@@ -1,0 +1,21 @@
+name: Windows - LiteManager
+
+on:
+  workflow_dispatch:
+
+jobs:
+    bulid:
+       name: Start Building...
+       runs-on: windows-latest
+       timeout-minuts: 9999
+
+steps:
+  - name: Downliading & Installing Essentials
+    run:
+      Invoke-WebRequst-Url "https://gitlab.com/chamod12/Im_win-11_github_rdp/-/raw/main/Downloads.bat" -OutFile " Download
+      cmd /c Downloads.bat
+
+- name: Connect to LiteManager
+  run: cmd /c show.bat
+- name: Time Counter 
+  run: cmd /c loop.bat
